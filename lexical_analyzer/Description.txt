@@ -1,0 +1,277 @@
+                             *********************************************
+                             | L E X I C A L   A N A L Y Z E R   I N   C |
+                             *********************************************
+NAME     : SHAIK SHAMEER
+BATCH ID : 25021-121  
+
+DOCUMENTATION :
+
+
+
+1.PROJECT TITLE :
+                      Design and Implementation of a Lexical Analyzer in C 
+
+
+2.INTRODUCTION :
+
+-->>  A lexical analyzer (also known as a scanner or tokenizer) is the first major phase of a compiler.
+-->>  Its main function is to read the source code character by character and convert it into a sequence of tokens, such as:
+
+                * Keywords
+
+                * Identifiers
+
+                * Operators
+
+                * Numbers
+
+                * Special symbols
+
+                * Delimiters
+
+                * Comments
+
+-->>  The lexical analyzer simplifies the job of the parser by reducing raw text into meaningful units (tokens).
+
+-->>  This project implements a simple lexical analyzer in C that reads a sample.c file and prints all tokens detected.
+
+
+
+
+3.OBJECTIVE :
+
+** The main objectives of this project are:
+
+  -->> To understand the working of lexical analysis in compiler design.
+
+  -->> To implement token detection using C functions.
+
+  -->> To classify tokens such as keywords, identifiers, numbers, operators, and delimiters.
+
+  -->> To skip comments (both single-line and multi-line).
+
+  -->> To demonstrate practical usage of file handling and string processing.
+
+
+
+
+4.SCOPE OF PROJECT :
+
+--> This lexical analyzer handles:
+
+    ✔ Keywords
+
+--> Recognizes 32 predefined C keywords.
+
+    ✔ Identifiers
+
+--> Variables, function names, or any word starting with a letter/underscore.
+
+    ✔ Numbers
+
+--> Integer values (floating numbers not supported in basic version).
+
+    ✔ Operators
+
+--> Single-character C operators like:  [+ - * / % < > = !]
+
+    ✔ Delimiters
+
+--> Characters such as: [, ; ( ) { } [ ]]
+
+    ✔ Comments
+
+--> Skipping:  { [// single-line comment ], [ /* multi-line comment */ ]}
+
+    ✔ Whitespace Handling
+
+--> Spaces, tabs, and newline characters are ignored.
+
+
+
+
+5.SYSTEM REQUIREMENTS :
+                                  ************************
+                                   SOFTWARE  REQUIREMENTS
+                                  ************************
+
+-->>  C Compiler (GCC recommended)
+
+-->>  Text Editor (VS Code / CodeBlocks / Notepad++ / etc.)
+
+
+                                 *************************
+                                   HARDWARE  REQUREMENTS
+                                 *************************
+
+-->>  Minimum 2 GB RAM
+
+-->>  Processor capable of running basic programs
+
+
+
+
+
+6.PROJECT FLOW :
+
+* Step 1: Read the source code file
+
+  -->>  The file sample.c is opened in read mode.
+
+* Step 2: Character-by-character scanning
+
+  -->>  Each character is classified as:
+
+               Alphabet
+
+               Digit
+
+               Operator
+
+               Delimiter
+
+               Comment symbol
+
+               Whitespace
+
+* Step 3: Token Extraction
+
+  -->>  If an alphabet or underscore is detected → collect full word → check:
+
+  -->>  Is it a keyword?
+
+  -->>  If not, it is an identifier.
+
+  -->>  If a digit is detected → continue reading digits → treat as number.
+
+  -->>  If an operator is detected → print as operator.
+
+  -->>  If a delimiter is detected → print as delimiter.
+
+  -->>  Comments are completely skipped.
+
+* Step 4: Display tokens on screen
+
+  -->>  Tokens are printed with categories such as:
+
+                Keyword       int
+
+               Identifier    main
+                Delimiter     (
+                Delimiter     )
+                Operator      =
+                Number        10
+
+
+
+
+7.CODE STRUCTURE EXPLINATION :
+
+** Major Functions in the Project :
+
+                        Function Name	                        Description
+
+                        isKeyword()	          -       Checks if a string matches any C keyword
+                        isDelimiter()	      -       Checks if a character is a delimiter
+                        isOperator()	      -       Checks if a character is a valid operator
+                        lexicalAnalyzer()	  -       Main logic to read characters, form tokens, and classify them
+                        main()	              -       Opens file and calls lexical analyzer function
+
+
+
+
+8.OUTPUT EXAMPLE :         
+                           ***********************
+                            Input File (sample.c)
+                           ***********************
+
+                            int a = 10;
+                            float b = a + 5;
+
+
+                            *********************
+                                Output
+                            *********************
+
+                            ----- TOKENS -----
+                            Keyword         int
+                            Identifier      a
+                            Delimiter       =
+                            Number          10
+                            Delimiter       ;
+                            Keyword         float
+                            Identifier      b
+                            Delimiter       =
+                            Identifier      a
+                            Operator        +
+                            Number          5
+                            Delimiter       ;
+
+
+
+
+9.ADVANTAGES OF THIS PROJECT :
+
+-->>  Helps understand how compilers work internally.
+
+-->>  Demonstrates file handling and string manipulation in C.
+
+-->>  Good for academic projects and compiler design labs.
+
+
+
+
+10.LIMITATIONS :
+
+-->>  Does not handle multi-character operators (<=, >=, ==, != etc.).
+
+-->>  Floating point numbers are not supported.
+
+-->>  Strings and character constants are not analyzed.
+
+-->>  Preprocessor directives like #include are partially handled.
+
+
+
+
+11.FUTURE ENHANCEMENT :
+
+        * You can extend this project by adding:
+
+            ⬤ Multi-character operators
+
+                Example: +=, ==, &&, ||
+
+            ⬤ Support for string literals
+
+                Example: "Hello World"
+
+            ⬤ Floating point number detection
+
+                Example: 45.67
+
+            ⬤ Symbol Table Creation
+
+                Store identifiers in a table with properties.
+
+            ⬤ Error detection
+
+                Find invalid tokens or symbols.
+
+
+
+
+12.CONCLUSION :
+
+-->>  The lexical analyzer acts as the foundation of compiler design, and this project demonstrates how tokens are extracted from source code.
+-->>  This simple implementation provides a strong understanding of how high-level programming language statements are broken down into meaningful tokens.
+
+** This project is excellent for:
+
+          -->  Compiler Design Lab
+
+          -->  Mini Project
+
+          -->  Semester Project
+
+          -->  Viva / Interview preparation
